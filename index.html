@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yeedep - Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 500px;
+    }
+    .container h2 { text-align: center; margin-bottom: 20px; color: #222; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: bold; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+    }
+    .btn {
+      width: 100%; padding: 12px; border: none;
+      background: #007bff; color: #fff; border-radius: 8px;
+      font-size: 16px; cursor: pointer; transition: 0.3s;
+    }
+    .btn:hover { background: #0056b3; }
+    .error { color: red; font-size: 13px; margin-top: 5px; }
+    .footer-text { margin-top: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Yeedep Registration</h2>
+    <form id="registerForm">
+      <div class="form-group"><label>First Name</label><input type="text" id="firstName" required></div>
+      <div class="form-group"><label>Surname</label><input type="text" id="surname" required></div>
+      <div class="form-group"><label>Other Name</label><input type="text" id="otherName"></div>
+      <div class="form-group"><label>Residential Address</label><input type="text" id="address" required></div>
+      <div class="form-group"><label>Country</label>
+        <select id="country" required>
+          <option value="">-- Select Country --</option>
+          <option value="Nigeria">Nigeria</option>
+          <option value="Ghana">Ghana</option>
+          <option value="Kenya">Kenya</option>
+          <option value="South Africa">South Africa</option>
+        </select>
+      </div>
+      <div class="form-group"><label>State</label><input type="text" id="state" required></div>
+      <div class="form-group"><label>Local Government</label><input type="text" id="lga" required></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date" id="dob" required></div>
+      <div class="form-group"><label>BVN</label><input type="number" id="bvn" required></div>
+      <div class="form-group"><label>NIN</label><input type="number" id="nin" required></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" required></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="email" required></div>
+      <div class="form-group"><label>Username</label><input type="text" id="username" required></div>
+      <div class="form-group"><label>Message</label><textarea id="message" rows="4"></textarea></div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <p class="footer-text">Already have an account? <a href="#">Login here</a></p>
+  </div>
+
+  <!-- EmailJS Library -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // ✅ Initialize EmailJS (replace with your actual Public Key)
+      emailjs.init("IVK3WfxHNwfYqTbr2");
+
+      const form = document.getElementById("registerForm");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = {
+          first_name: document.getElementById("firstName").value,
+          surname: document.getElementById("surname").value,
+          other_name: document.getElementById("otherName").value,
+          address: document.getElementById("address").value,
+          country: document.getElementById("country").value,
+          state: document.getElementById("state").value,
+          lga: document.getElementById("lga").value,
+          dob: document.getElementById("dob").value,
+          bvn: document.getElementById("bvn").value,
+          nin: document.getElementById("nin").value,
+          phone: document.getElementById("phone").value,
+          email: document.getElementById("email").value,
+          username: document.getElementById("username").value,
+          message: document.getElementById("message").value
+        };
+
+        // ✅ Send using EmailJS
+        emailjs.send("service_1ldh26a", "template_xhypej6", formData)
+          .then(function (response) {
+            console.log("SUCCESS!", response.status, response.text);
+            window.location.href = "success.html"; // redirect
+            form.reset();
+          })
+          .catch(function (error) {
+            console.error("FAILED...", error);
+            alert("Error: " + JSON.stringify(error));
+          });
+      });
+    });
+  </script>
+</body>
+</html>
